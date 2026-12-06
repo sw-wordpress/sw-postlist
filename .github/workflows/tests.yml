@@ -22,8 +22,8 @@ jobs:
         coverage: xdebug
     - run: composer install --prefer-dist --no-interaction --no-progress
     - run: composer validate --strict
-    - name: Audit shipped Composer packages
-      run: composer audit --locked --no-dev
+    - name: Audit Composer packages including dev tooling
+      run: composer audit --locked
     - run: composer cs && composer stan
     - name: Install isolated WordPress test dependencies
       run: composer install --working-dir=tests/wp --prefer-dist --no-interaction --no-progress
