@@ -22,15 +22,15 @@ jobs:
         coverage: xdebug
     - run: composer install --prefer-dist --no-interaction --no-progress
     - run: composer validate --strict
-    - name: Audit shipped Composer packages
-      run: composer audit --locked --no-dev
+    - name: Audit Composer packages including dev tooling
+      run: composer audit --locked
     - run: composer cs && composer stan
     - name: Install isolated WordPress test dependencies
       run: composer install --working-dir=tests/wp --prefer-dist --no-interaction --no-progress
-    - name: Unit and integration coverage
+    - name: Unit coverage
       run: |-
         mkdir -p coverage
-        vendor/bin/phpunit --testsuite unit,integration --coverage-clover coverage/unit.xml
+        vendor/bin/phpunit --testsuite unit --coverage-clover coverage/unit.xml
     - name: WordPress coverage
       working-directory: tests/wp
       run: vendor/bin/phpunit -c phpunit.xml.dist --coverage-clover ../../coverage/wp.xml

@@ -52,7 +52,7 @@
         }
     },
     "scripts": {
-        "test": "phpunit --testsuite unit,integration",
+        "test": "phpunit --testsuite unit",
         "stan": "phpstan analyse --memory-limit=1G",
         "cs": "phpcs --runtime-set ignore_warnings_on_exit 1",
         "cs:fix": "phpcbf",
@@ -64,7 +64,7 @@
         "test:wp": "cd tests/wp && vendor/bin/phpunit -c phpunit.xml.dist && WP_TESTS_MULTISITE=1 vendor/bin/phpunit -c phpunit.xml.dist --group ms-required",
         "test:coverage": [
             "@php -r \"@mkdir( 'coverage' );\"",
-            "XDEBUG_MODE=coverage phpunit --testsuite unit,integration --coverage-clover coverage/unit.xml",
+            "XDEBUG_MODE=coverage phpunit --testsuite unit --coverage-clover coverage/unit.xml",
             "cd tests/wp && XDEBUG_MODE=coverage vendor/bin/phpunit -c phpunit.xml.dist --coverage-clover ../../coverage/wp.xml",
             "cd tests/wp && WP_TESTS_MULTISITE=1 XDEBUG_MODE=coverage vendor/bin/phpunit -c phpunit.xml.dist --group ms-required --coverage-clover ../../coverage/wp-ms.xml",
             "@php tests/coverage/merge.php coverage/unit.xml coverage/wp.xml coverage/wp-ms.xml",

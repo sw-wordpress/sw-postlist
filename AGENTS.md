@@ -32,6 +32,7 @@
 - Browser- und End-to-End-Tests bevorzugt mit Playwright in einem Docker-Container ausführen. Fehlende Testinfrastruktur bei Bedarf einrichten. Relevante Benutzerabläufe einschließlich Formularen, Interaktionen und Fehlerfällen prüfen. Screenshots und Fehlermeldungen zur Analyse nutzen.
 
 ## Workflow und Dokumentation
+- Jede Änderung muss im selben Arbeitsschritt `pages/Changelog.md` aktualisieren: knappe, sachliche Einträge unter `Unreleased` in `Feature`, `Bugs` oder `Other topics`. Zusammengehörige Änderungen bündeln, doppelte und leere Abschnitte vermeiden; bei einer Veröffentlichung Einträge zur tatsächlichen Version und zum Veröffentlichungsdatum verschieben.
 - Änderungen zunächst im Kontext bestehender Implementierungen analysieren, anschließend implementieren, testen und prüfen.
 - Dokumentation knapp und ohne Wiederholungen halten. Bestehende Dokumentation verlinken statt duplizieren.
 - Öffentliche Schnittstellen und betroffene Dokumentation im selben Arbeitsschritt aktualisieren.
